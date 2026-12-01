@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "217684408888",
+    "project_id": "wasl-chat-7430e",
+    "storage_bucket": "wasl-chat-7430e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:217684408888:android:a5123f13d3363e328ac4cd",
+        "android_client_info": {
+          "package_name": "app.waslchat.wasl_chat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBsrOZcqqdMB6LoSyWqazv9fW5kXui9jMg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
