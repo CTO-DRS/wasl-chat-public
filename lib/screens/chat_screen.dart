@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../widgets/chat/own_ink.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -248,13 +249,13 @@ class _ChatScreenState extends State<ChatScreen> with RouteAware, SingleTickerPr
 
   /// حبر فقاعتي محسوب من تباين لونها (2.5.0) — يُخزَّن حسب الشكل الحالي
   /// فلا يُعاد حساب الإضاءة لكل فقاعة في كل إطار
-  _OwnInk get _ink {
+  OwnInk get _ink {
     final look = _look;
     final cached = _inkCache;
     if (cached != null && cached.$1 == look.ownColor && cached.$2 == look.gradient) {
       return cached.$3;
     }
-    final ink = _OwnInk(
+    final ink = OwnInk(
       primary: look.ownInk,
       secondary: look.ownInkSecondary,
       tertiary: look.ownInkTertiary,
@@ -265,7 +266,7 @@ class _ChatScreenState extends State<ChatScreen> with RouteAware, SingleTickerPr
     return ink;
   }
 
-  (Color, LinearGradient?, _OwnInk)? _inkCache;
+  (Color, LinearGradient?, OwnInk)? _inkCache;
 
   // القفز والإبراز (0.21.0): معرض الوسائط يفتح المحادثة على وسيط محدد
   final _itemScroll = ItemScrollController();
@@ -5956,20 +5957,4 @@ class _ChatScreenState extends State<ChatScreen> with RouteAware, SingleTickerPr
       ),
     );
   }
-}
-
-/// ألوان المحتوى فوق فقاعتي — مشتقة من تباين لون الفقاعة المختار
-class _OwnInk {
-  const _OwnInk({
-    required this.primary,
-    required this.secondary,
-    required this.tertiary,
-    required this.readTick,
-    required this.quoteFill,
-  });
-  final Color primary;
-  final Color secondary;
-  final Color tertiary;
-  final Color readTick;
-  final Color quoteFill;
 }
