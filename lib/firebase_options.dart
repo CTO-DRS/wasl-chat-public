@@ -9,7 +9,7 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyBsrOZcqqdMB6LoSyWqazv9fW5kXui9jMg',
+    apiKey: 'REPLACE_WITH_YOUR_FIREBASE_API_KEY',
     appId: '1:217684408888:android:a5123f13d3363e328ac4cd',
     messagingSenderId: '217684408888',
     projectId: 'wasl-chat-7430e',
