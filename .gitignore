@@ -56,3 +56,5 @@ app.*.map.json
 engines/**/.dart_tool/
 engines/**/pubspec.lock
 supabase/.temp/
+
+ops/backups/

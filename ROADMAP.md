@@ -57,3 +57,8 @@
 
 ## بوابات الجودة (لكل إصدار)
 analyze نظيف، كل الاختبارات خضراء، لقطات لكل تغيير مرئي، ترحيل مرقم، تحديث الإصدار في `pubspec.yaml` و`lib/config.dart` معاً، وتوثيق صادق للحدود.
+
+
+## Architecture (adopted standard, 2026-12-01)
+- [ ] Extract composer, message item, selection bar and attachment sheet out of `chat_screen.dart` (5,975 lines) in small verified batches. See docs/ARCHITECTURE.md.
+- [ ] Data interface for Supabase calls that block widget tests (shield, key log, linked devices).
