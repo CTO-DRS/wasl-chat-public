@@ -58,3 +58,4 @@ engines/**/pubspec.lock
 supabase/.temp/
 
 ops/backups/
+tool/audit/audit_out/

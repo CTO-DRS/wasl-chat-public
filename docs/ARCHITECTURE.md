@@ -17,4 +17,4 @@ See `docs/decisions/0001-modular-monolith.md`.
 ## Direction (incremental, behavior-preserving)
 1. Extract self-contained parts of `chat_screen.dart` (composer, message list item, selection bar, attachment sheet) into `lib/widgets/chat/`, one batch at a time. After each batch: analyze, all 3 test batches, golden compare.
 2. Put a thin data interface in front of the Supabase calls that block testing, so a fake can be injected. Only where a test needs it.
-3. Keep storage keys, migrations and public service APIs stable. No folder-by-feature migration until a second contributor or a real coupling problem justifies it.
+3. Keep storage keys, migrations and public service APIs stable. Feature-centric structure adopted (ADR 0002): lib/{app,features,shared} with 23 feature slices; see docs/decisions/0002-feature-centric-structure.md.

@@ -3,8 +3,8 @@
 /// الإغلاق ومعطّل الـHero)، وقرار الانقسام النقي.
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wasl_chat/services/wide_layout_service.dart';
-import 'package:wasl_chat/widgets/two_pane_shell.dart';
+import 'package:wasl_chat/features/home_shell/services/wide_layout_service.dart';
+import 'package:wasl_chat/features/home_shell/widgets/two_pane_shell.dart';
 
 void main() {
   group('قواعد العتبة النقية', () {

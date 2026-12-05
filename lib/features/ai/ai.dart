@@ -1,0 +1,19 @@
+// العقد العام لفئة ai — ما يُصدَّر للفئات الأخرى حصراً
+export 'package:wasl_chat/features/ai/screens/ai_screen.dart';
+export 'package:wasl_chat/features/ai/screens/ai_settings_screen.dart';
+export 'package:wasl_chat/features/ai/screens/ask_wasl_screen.dart';
+export 'package:wasl_chat/features/ai/services/ai_consent_service.dart';
+export 'package:wasl_chat/features/ai/services/ai_service.dart';
+export 'package:wasl_chat/features/ai/services/ask_wasl_service.dart';
+export 'package:wasl_chat/features/ai/services/local_ai_service.dart';
+export 'package:wasl_chat/features/ai/services/local_translate_service.dart';
+export 'package:wasl_chat/features/ai/services/model_fetch_service.dart';
+export 'package:wasl_chat/features/ai/services/on_device_model_service.dart';
+export 'package:wasl_chat/features/ai/services/rag_service.dart';
+export 'package:wasl_chat/features/ai/services/semantic_search_service.dart';
+export 'package:wasl_chat/features/ai/services/smart_search_service.dart';
+export 'package:wasl_chat/features/ai/services/style_assist_service.dart';
+export 'package:wasl_chat/features/ai/services/style_suggest_service.dart';
+export 'package:wasl_chat/features/ai/services/tone_service.dart';
+export 'package:wasl_chat/features/ai/services/tone_studio.dart';
+export 'package:wasl_chat/features/ai/widgets/tone_picker_sheet.dart';

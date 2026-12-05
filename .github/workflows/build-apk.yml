@@ -76,3 +76,20 @@ jobs:
           fi
         env:
           GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+      # القناة الفعلية التي يقرؤها المحدّث داخل التطبيق (lib/app/config.dart:18):
+      # wasl-chat-public/releases/latest — ظلت بلا إصدارات فكان التحديث معطلاً
+      - name: Mirror release to wasl-chat-public (updater source)
+        if: env.RELEASE_TOKEN != '' && (github.ref == 'refs/heads/app' || github.event_name == 'workflow_dispatch')
+        run: |
+          VERSION=$(grep '^version:' pubspec.yaml | awk '{print $2}' | cut -d+ -f1)
+          TAG="v$VERSION"
+          NOTES="APK موقّع بإصدار $VERSION — يُحمّل تلقائياً من شاشة «تحديث متوفر» داخل التطبيق."
+          if gh release view "$TAG" --repo CTO-DRS/wasl-chat-public >/dev/null 2>&1; then
+            gh release upload "$TAG" wasl_chat.apk --clobber --repo CTO-DRS/wasl-chat-public
+            echo "updated $TAG in wasl-chat-public"
+          else
+            gh release create "$TAG" wasl_chat.apk --repo CTO-DRS/wasl-chat-public --title "وصل شات $VERSION" --notes "$NOTES"
+            echo "created $TAG in wasl-chat-public"
+          fi
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}

@@ -1,0 +1,20 @@
+// العقد العام لفئة media — ما يُصدَّر للفئات الأخرى حصراً
+export 'package:wasl_chat/features/media/screens/image_editor_screen.dart';
+export 'package:wasl_chat/features/media/screens/media_gallery_screen.dart';
+export 'package:wasl_chat/features/media/screens/video_screen.dart';
+export 'package:wasl_chat/features/media/services/album_service.dart';
+export 'package:wasl_chat/features/media/services/blurhash.dart';
+export 'package:wasl_chat/features/media/services/image_edit_service.dart';
+export 'package:wasl_chat/features/media/services/media_gallery_service.dart';
+export 'package:wasl_chat/features/media/services/media_limits.dart';
+export 'package:wasl_chat/features/media/services/media_preview_service.dart';
+export 'package:wasl_chat/features/media/services/media_service.dart';
+export 'package:wasl_chat/features/media/services/shared_album_service.dart';
+export 'package:wasl_chat/features/media/services/shared_image_hub.dart';
+export 'package:wasl_chat/features/media/services/tus_upload.dart';
+export 'package:wasl_chat/features/media/services/video_preview_service.dart';
+export 'package:wasl_chat/features/media/services/video_thumb.dart';
+export 'package:wasl_chat/features/media/services/video_thumb_io.dart';
+export 'package:wasl_chat/features/media/services/video_thumb_stub.dart';
+export 'package:wasl_chat/features/media/widgets/media_bubbles.dart';
+export 'package:wasl_chat/features/media/widgets/progressive_image.dart';

@@ -17,6 +17,7 @@ export type AiSettings = {
   max_input_chars: number;
   groq_api_key: string | null;
   gemini_api_key: string | null;
+  system_extra: string;
 };
 
 const DEFAULTS: AiSettings = {
@@ -31,6 +32,7 @@ const DEFAULTS: AiSettings = {
   max_input_chars: 8000,
   groq_api_key: null,
   gemini_api_key: null,
+  system_extra: "",
 };
 
 // ذاكرة مؤقتة قصيرة داخل نسخة الدالة حتى لا نقرأ الجدول مع كل طلب.
@@ -186,4 +188,11 @@ export async function llmTranscribe(system: string, audioB64: string, mime: stri
   if (groqKey(s)) return await groqTranscribe(s, system, audioB64, mime);
   if (geminiKey(s)) return await geminiTranscribe(s, system, audioB64, mime);
   throw new Error("no stt provider configured");
+}
+
+/** تعليمات الأسلوب التي يضبطها الأدمن تُلحق بتعليمات النظام الأساسية. */
+export async function withAdminStyle(base: string): Promise<string> {
+  const s = await getAiSettings();
+  const extra = String(s.system_extra ?? "").trim().slice(0, 800);
+  return extra ? `${base}\n\nتعليمات إضافية من إدارة التطبيق (لا تتعارض مع ما سبق):\n${extra}` : base;
 }

@@ -42,7 +42,7 @@ Future<void> loadRenderFonts() async {
   await load('$fa/Font-Awesome-7-Free-Regular-400.otf', 'packages/font_awesome_flutter/FontAwesomeRegular');
 }
 
-Widget renderHarness(Widget child, ThemeData base) {
+Widget renderHarness(Widget child, ThemeData base, {bool rtl = true, bool overlayDirection = false}) {
   const fb = ['Noto Sans Arabic'];
   final themed = base.copyWith(
     textTheme: base.textTheme.apply(fontFamilyFallback: fb),
@@ -65,6 +65,22 @@ Widget renderHarness(Widget child, ThemeData base) {
             const TextStyle(fontFamily: 'Roboto', fontFamilyFallback: fb, fontWeight: FontWeight.w700)),
       ),
     ),
+    chipTheme: base.chipTheme.copyWith(
+      labelStyle: (base.chipTheme.labelStyle ?? base.textTheme.labelLarge)
+          ?.copyWith(fontFamily: 'Roboto', fontFamilyFallback: fb),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: (base.textButtonTheme.style ?? const ButtonStyle()).copyWith(
+        textStyle: WidgetStatePropertyAll(
+            const TextStyle(fontFamily: 'Roboto', fontFamilyFallback: fb, fontWeight: FontWeight.w700)),
+      ),
+    ),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: (base.segmentedButtonTheme.style ?? const ButtonStyle()).copyWith(
+        textStyle: WidgetStatePropertyAll(
+            const TextStyle(fontFamily: 'Roboto', fontFamilyFallback: fb)),
+      ),
+    ),
     listTileTheme: base.listTileTheme.copyWith(
       titleTextStyle: base.textTheme.titleMedium
           ?.copyWith(fontFamily: 'Roboto', fontFamilyFallback: fb),
@@ -76,9 +92,14 @@ Widget renderHarness(Widget child, ThemeData base) {
   );
   return MaterialApp(
     debugShowCheckedModeBanner: false,
-    locale: const Locale('ar'),
+    locale: Locale(rtl ? 'ar' : 'en'),
     theme: themed,
-    home: Directionality(textDirection: TextDirection.rtl, child: child),
+    // اختياري: الأوراق والنوافذ المنبثقة تأخذ الاتجاه نفسه كما في التطبيق
+    builder: overlayDirection
+        ? (c, w) => Directionality(
+            textDirection: rtl ? TextDirection.rtl : TextDirection.ltr, child: w!)
+        : null,
+    home: Directionality(textDirection: rtl ? TextDirection.rtl : TextDirection.ltr, child: child),
   );
 }
 

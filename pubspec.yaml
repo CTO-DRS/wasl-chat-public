@@ -1,7 +1,7 @@
 name: wasl_chat
 description: "وصل شات - تطبيق مراسلة وتواصل"
 publish_to: 'none'
-version: 0.2.0+102
+version: 2.4.1+103
 
 environment:
   sdk: '>=3.9.0 <4.0.0'
@@ -73,6 +73,10 @@ dependencies:
   cupertino_ui: ^1.1.7
   font_awesome_flutter: ^11.0.0
   http: ^1.6.0
+  connectivity_plus: ^7.3.1
+  flutter_animate: ^4.5.2
+  sqlite3: ^3.9.2
+  adhan: ^2.0.0+1
 
 dev_dependencies:
   flutter_test:

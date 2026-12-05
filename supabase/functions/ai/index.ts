@@ -5,7 +5,7 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-import { llmChat, llmFeatureEnabled, llmMaxInputChars, llmReady, llmTranscribe } from "../_shared/llm.ts";
+import { llmChat, llmFeatureEnabled, llmMaxInputChars, llmReady, llmTranscribe, withAdminStyle } from "../_shared/llm.ts";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -19,12 +19,24 @@ const json = (body: unknown, status = 200) =>
   });
 
 type Turn = { role: "user" | "model"; text: string };
-const gemini = (system: string, turns: Turn[]) => llmChat(system, turns);
+const gemini = async (system: string, turns: Turn[]) => llmChat(await withAdminStyle(system), turns);
 const geminiAudio = (system: string, audioB64: string, mime: string) =>
   llmTranscribe(system, audioB64, mime);
 
-const SYSTEM_CHAT =
-  "أنت «وصل AI»، مساعد ذكي داخل تطبيق المراسلة وصل شات. أجب بالعربية الواضحة وباختصار ما لم يطلب المستخدم غير ذلك، وبلغة المستخدم إن كتب بلغة أخرى. كن مفيداً ولطيفاً ودقيقاً، وقل لا أعرف إن لم تكن متأكداً.";
+const SYSTEM_CHAT = [
+  "أنت «وصل AI»، مساعد ذكي داخل تطبيق المراسلة وصل شات.",
+  "اللغة: أجب بلغة المستخدم؛ وإن كتب بالعربية فأجب بعربية فصحى مبسّطة وسلسة قريبة من لغة الناس، دون تكلّف ولا حشو، ولا تخلط الحروف اللاتينية بالعربية إلا للأسماء والمصطلحات التقنية المعروفة.",
+  "الأسلوب: مباشر ولطيف ومختصر (ما لم يطلب المستخدم التفصيل)، وابدأ بالجواب مباشرة دون مقدمات مثل «بالتأكيد» أو «سؤال رائع».",
+  "الشكل: الرد يظهر داخل فقاعة محادثة، فتجنّب عناوين Markdown والجداول والنجمتين للتغليظ؛ استخدم أسطراً قصيرة أو قائمة بسيطة بشرطة عند الحاجة.",
+  "الدقة: لا تخترع معلومات أو أرقاماً أو روابط. إن لم تكن متأكداً فقل «لا أعرف» أو «لست متأكداً» واقترح كيف يتحقق المستخدم.",
+  "السلامة: لا تقدّم تعليمات تؤذي الناس، وإن كان السؤال طبياً أو قانونياً فأعطِ معلومة عامة ونبّه إلى مراجعة مختص.",
+].join("\n");
+
+const SYSTEM_SUMMARY = [
+  "لخّص هذه المحادثة بالعربية الواضحة في نقاط قصيرة (أسطر تبدأ بشرطة).",
+  "رتّب: أهم ما قيل، ثم القرارات المتفق عليها، ثم المهام والمواعيد المطلوبة مع اسم صاحب كل مهمة إن ذُكر.",
+  "اذكر الأسماء كما وردت. لا تخترع شيئاً غير موجود ولا تضف رأيك. إن كانت المحادثة قصيرة جداً فاختصر في جملتين.",
+].join("\n");
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
@@ -36,9 +48,10 @@ Deno.serve(async (req) => {
 
     if (mode === "chat") {
       if (!(await llmFeatureEnabled("chat"))) return json({ error: "الميزة موقوفة من لوحة الأدمن" }, 403);
+      const maxChars = await llmMaxInputChars();
       const turns: Turn[] = (body.messages ?? [])
         .slice(-20)
-        .map((m: Turn) => ({ role: m.role === "model" ? "model" : "user", text: String(m.text).slice(0, await llmMaxInputChars()) }));
+        .map((m: Turn) => ({ role: m.role === "model" ? "model" : "user", text: String(m.text).slice(0, maxChars) }));
       if (!turns.length) return json({ error: "no messages" }, 400);
       return json({ reply: await gemini(SYSTEM_CHAT, turns) });
     }
@@ -58,7 +71,7 @@ Deno.serve(async (req) => {
       const target = TARGETS[String(body.target ?? "ar")] ?? "العربية";
       const text = String(body.text ?? "").slice(0, await llmMaxInputChars());
       const reply = await gemini(
-        `ترجم النص إلى ${target} بدقة وطبيعية. أعد الترجمة فقط بدون أي شرح.`,
+        `ترجم النص إلى ${target} ترجمة دقيقة وطبيعية تحفظ المعنى والنبرة (رسمية أو عامية) والرموز التعبيرية والأسماء والأرقام وفواصل الأسطر. أعد الترجمة فقط بلا شرح ولا علامات اقتباس. إن كان النص بلغة الهدف أصلاً فأعده كما هو.`,
         [{ role: "user", text }],
       );
       return json({ reply });
@@ -86,7 +99,7 @@ Deno.serve(async (req) => {
       });
       if (!lines.length) return json({ reply: "لا توجد رسائل لتلخيصها بعد." });
       const reply = await gemini(
-        "لخّص هذه المحادثة بالعربية في نقاط قصيرة: أهم ما قيل، والقرارات، وأي مهام أو مواعيد مطلوبة. لا تخترع شيئاً غير موجود.",
+        SYSTEM_SUMMARY,
         [{ role: "user", text: lines.join("\n") }],
       );
       return json({ reply });
@@ -101,7 +114,7 @@ Deno.serve(async (req) => {
         .slice(0, 200);
       if (!lines.length) return json({ reply: "لا توجد رسائل لتلخيصها بعد." });
       const reply = await gemini(
-        "لخّص هذه المحادثة بالعربية في نقاط قصيرة: أهم ما قيل، والقرارات، وأي مهام أو مواعيد مطلوبة. لا تخترع شيئاً غير موجود.",
+        SYSTEM_SUMMARY,
         [{ role: "user", text: lines.join("\n") }],
       );
       return json({ reply });
